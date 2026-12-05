@@ -1,28 +1,20 @@
-import java.util.PriorityQueue;
+import java.util.Arrays;
 
 class Solution {
     public int numRescueBoats(int[] people, int limit) {
-        PriorityQueue<Integer> maxPq = new PriorityQueue<>((a, b) -> b - a);
-        PriorityQueue<Integer> minPq = new PriorityQueue<>((a, b) -> a - b);
-
-        for (int p : people) {
-            maxPq.offer(p);
-            minPq.offer(p);
-        }
-
+        Arrays.sort(people); // Sort in ascending order: [3, 3, 4, 5]
+        
+        int left = 0;                  // Lightest person
+        int right = people.length - 1; // Heaviest person
         int boats = 0;
-        int rescued = 0;
-        int n = people.length;
 
-        while (rescued < n) {
-            int heaviest = maxPq.poll();
-            rescued++;
-
-            if (rescued < n && heaviest + minPq.peek() <= limit) {
-                minPq.poll();
-                rescued++;
+        while (left <= right) {
+            // If lightest and heaviest can share a boat, pair them
+            if (people[left] + people[right] <= limit) {
+                left++;
             }
-
+            // Heaviest person always takes the boat
+            right--;
             boats++;
         }
 
